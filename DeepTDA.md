@@ -83,7 +83,7 @@
 ```math
 U_{\rm DP}(\mathbf R)=\sum_i E_i,\qquad
 \mathbf F_i^{\rm DP}=-\nabla_i U_{\rm DP}.
-\tag{1}
+\qquad\text{(1)}
 ```
 
 Deep Potential 用环境预测能量，能量对坐标的负梯度给出原子力。Deep-TDA 则给出
@@ -91,14 +91,14 @@ Deep Potential 用环境预测能量，能量对坐标的负梯度给出原子�
 ```math
 \mathbf R\xrightarrow{\ \mathbf g\ }\mathbf x
 \xrightarrow{\ f_\theta\ }\mathbf s .
-\tag{2}
+\qquad\text{(2)}
 ```
 
 把式（2）放进 MetaD 的偏置函数以后，总能量变成
 
 ```math
 U_{\rm tot}(\mathbf R,t)=U_{\rm DP}(\mathbf R)+V(\mathbf s(\mathbf R),t).
-\tag{3}
+\qquad\text{(3)}
 ```
 
 > **例**　网络输出由 −2 变到 2，差值是 4。这个 4 没有 eV 的含义。若我们将目标中心改成 −20 和 20，输出差值就可能变成 40。同一组原子结构之间的真实能量差不会因此放大十倍。
@@ -128,14 +128,14 @@ Deep-LDA 和 Deep-TDA 都用于构造判别变量。前者的一条思路是优�
 
 ```math
 s_1(x)=\mathrm{sgn}(x),\qquad s_2(x)=x,\qquad s_3(x)=\tanh(20x).
-\tag{4}
+\qquad\text{(4)}
 ```
 
 对 $x\ne0$ 求导，
 
 ```math
 s'_1=0,\qquad s'_2=1,\qquad s'_3=20[1-\tanh^2(20x)] .
-\tag{5}
+\qquad\text{(5)}
 ```
 
 ![三种变量的分类效果、导数，以及加偏置后的轨迹](figures/deriv.png)
@@ -163,7 +163,7 @@ s'_1=0,\qquad s'_2=1,\qquad s'_3=20[1-\tanh^2(20x)] .
 ```math
 \mu=\frac1n\sum_i s_i,\quad
 v=\frac1n\sum_i(s_i-\mu)^2,\quad \sigma=\sqrt v.
-\tag{6}
+\qquad\text{(6)}
 ```
 
 得到 $v=2/3$， $\sigma\approx0.816$。有的程序用 $n-1$ 作分母，得到 1。两个定义在样本很少时差别明显。本文的小程序固定用 $n$，即 `correction=0`。复现已有模型时，要核对所用库的实际约定。
@@ -172,7 +172,7 @@ v=\frac1n\sum_i(s_i-\mu)^2,\quad \sigma=\sqrt v.
 
 ```math
 C_{ab}=\frac1n\sum_i(x_{ia}-\bar x_a)(x_{ib}-\bar x_b).
-\tag{7}
+\qquad\text{(7)}
 ```
 
 例如 $D=(6,5,4)$， $N=(1,2,3)$，两者的均值为 5 和 2。协方差为 $[1(-1)+0+(-1)1]/3=-2/3$，表示距离变短时配位数倾向于变大。把所有两两组合排成矩阵，就是协方差矩阵。对角线对应各变量自己的方差。
@@ -183,7 +183,7 @@ C_{ab}=\frac1n\sum_i(x_{ia}-\bar x_a)(x_{ib}-\bar x_b).
 
 ```math
 s=\mathbf w^T\mathbf x=w_1 x_1+w_2 x_2.
-\tag{8}
+\qquad\text{(8)}
 ```
 
 先把距离除以 1 Å，使用无量纲数值。按第一章表中的数据，若 $s=D+N$，三个态的中心依次为 7.1、7.1、7.0。改用 $s=N-D$ 则分别为 −5.1、−3.1、−1.0。原始数据完全相同，投影方向选错就把三个态叠在了一起。
@@ -193,7 +193,7 @@ s=\mathbf w^T\mathbf x=w_1 x_1+w_2 x_2.
 ```math
 \Delta\mu_s=\mathbf w^T(\boldsymbol\mu_B-\boldsymbol\mu_A),
 \qquad v_{s,A}+v_{s,B}=\mathbf w^T S_W\mathbf w .
-\tag{9}
+\qquad\text{(9)}
 ```
 
 第二个式子可以逐项展开。令 $\delta\mathbf x=\mathbf x-\boldsymbol\mu$，则
@@ -201,7 +201,7 @@ s=\mathbf w^T\mathbf x=w_1 x_1+w_2 x_2.
 ```math
 \left\langle(\mathbf w^T\delta\mathbf x)^2\right\rangle
 =\mathbf w^T\langle\delta\mathbf x\delta\mathbf x^T\rangle\mathbf w.
-\tag{10}
+\qquad\text{(10)}
 ```
 
 如果只要求中心远，将 $\mathbf w$ 放大一百倍即可。方差同时放大一万倍，两个分布的重叠程度并没有改变。因此构造 Fisher 判据，
@@ -209,7 +209,7 @@ s=\mathbf w^T\mathbf x=w_1 x_1+w_2 x_2.
 ```math
 J(\mathbf w)=\frac{(\mathbf w^T\Delta\boldsymbol\mu)^2}
 {\mathbf w^TS_W\mathbf w}.
-\tag{11}
+\qquad\text{(11)}
 ```
 
 ### 2.3 把最优方向推出来
@@ -219,7 +219,7 @@ J(\mathbf w)=\frac{(\mathbf w^T\Delta\boldsymbol\mu)^2}
 ```math
 \mathcal L=\mathbf w^T\Delta\boldsymbol\mu-
 \frac{\lambda}{2}(\mathbf w^TS_W\mathbf w-1).
-\tag{12}
+\qquad\text{(12)}
 ```
 
 对 $\mathbf w$ 求导，因为 $`S_W`$ 对称，二次项导数为 $`2S_W\mathbf w`$，于是
@@ -227,7 +227,7 @@ J(\mathbf w)=\frac{(\mathbf w^T\Delta\boldsymbol\mu)^2}
 ```math
 \Delta\boldsymbol\mu-\lambda S_W\mathbf w=0,\qquad
 \mathbf w\propto S_W^{-1}\Delta\boldsymbol\mu.
-\tag{13}
+\qquad\text{(13)}
 ```
 
 > **例**　两个变量的类间均值差分别为 2 和 1，类内方差和分别为 100 和 1，协方差为 0。得到方向 $(0.02,1)$。第一个量的均值差明明更大，为什么给它的权重反而很小？因为同一个态内部它就可以剧烈起伏，用它区分两个态并不可靠。
@@ -248,7 +248,7 @@ J(\mathbf w)=\frac{(\mathbf w^T\Delta\boldsymbol\mu)^2}
 
 ```math
 z_j=(x_j-\bar x_j)/a_j.
-\tag{14}
+\qquad\text{(14)}
 ```
 
 取 $\bar D=5$ Å、 $`a_D=0.5`$ Å、 $\bar N=2$、 $`a_N=1`$。输入 $(5.5,1.5)$ 变为 $(1,-0.5)$。这一变换改变了网络看到的数值，也会改变求导时的比例。验证集和新轨迹必须沿用训练集的常数。
@@ -257,7 +257,7 @@ z_j=(x_j-\bar x_j)/a_j.
 
 ```math
 h=w_1z_1+w_2z_2+b,\quad a=\tanh h,\quad s=va+c .
-\tag{15}
+\qquad\text{(15)}
 ```
 
 举例取 $`w_1=0.5,w_2=-1,b=0,v=2,c=0`$，计算得到 $h=1$， $a=0.76159$， $s=1.52319$。 $b,c$ 叫偏置参数，只负责平移函数。它们与元动力学的偏置势 $V$ 含义不同。
@@ -272,7 +272,7 @@ h=w_1z_1+w_2z_2+b,\quad a=\tanh h,\quad s=va+c .
 \mathbf h=W\mathbf z+\mathbf b,\quad
 \mathbf a=\tanh(\mathbf h),\quad
 s=\mathbf v^T\mathbf a+c .
-\tag{16}
+\qquad\text{(16)}
 ```
 
 $W$ 为 $12\times2$， $\mathbf b$ 有 12 个数， $\mathbf v$ 也有 12 个数， $c$ 为 1 个数。总计 $24+12+12+1=49$。一次送入 768 个构型，程序中张量的形状为 `(768,2) → (768,12) → (768,1)`。第一维称为 batch 维。`(768,1)` 表示每个结构有一个 CV，不能看成一个结构有 768 个 CV。
@@ -284,7 +284,7 @@ $W$ 为 $12\times2$， $\mathbf b$ 有 12 个数， $\mathbf v$ 也有 12 个数
 ```math
 \frac{da}{dh}=1-a^2,\qquad
 \frac{\partial s}{\partial x_j}=\frac{v(1-a^2)w_j}{a_j^{\rm scale}} .
-\tag{17}
+\qquad\text{(17)}
 ```
 
 为避免与激活值 $a$ 混淆，这里用 $`a_j^{\rm scale}`$ 表示式（14）的标准化尺度。代入第 3.1 节的数字， $\partial s/\partial D=0.83995$ Å⁻¹， $\partial s/\partial N=-0.83995$。若 $h=6$， $1-\tanh^2 h$ 约为 $2.46\times10^{-5}$，变量几乎不再随输入变化，这就是饱和。
@@ -295,7 +295,7 @@ $W$ 为 $12\times2$， $\mathbf b$ 有 12 个数， $\mathbf v$ 也有 12 个数
 J_{\rho j}=\frac{\partial s_\rho}{\partial x_j},\qquad
 \mathbf F_i^{\rm bias}=-\sum_{\rho,j}
 \frac{\partial V}{\partial s_\rho}J_{\rho j}\nabla_i x_j.
-\tag{18}
+\qquad\text{(18)}
 ```
 
 > **手算一个力**　若只考虑距离输入， $\partial V/\partial s=0.02$ eV、 $\partial s/\partial D=0.84$ Å⁻¹，则距离方向的广义力为 −0.0168 eV Å⁻¹。若漏掉除以 0.5 Å 的标准化导数，得到的力会少一半。
@@ -311,7 +311,7 @@ J_{\rho j}=\frac{\partial s_\rho}{\partial x_j},\qquad
 ```math
 p_k^*(s)=\frac{1}{\sqrt{2\pi}\sigma_k^*}
 \exp\left[-\frac{(s-\mu_k^*)^2}{2(\sigma_k^*)^2}\right].
-\tag{19}
+\qquad\text{(19)}
 ```
 
 |态|目标中心|目标标准差|希望看到的现象|
@@ -335,7 +335,7 @@ p_k^*(s)=\frac{1}{\sqrt{2\pi}\sigma_k^*}
 \mu_{k\rho}&=\frac1{n_k}\sum_{i:y_i=k}s_{i\rho},\\[2pt]
 \sigma_{k\rho}&=\sqrt{\frac1{n_k}\sum_{i:y_i=k}(s_{i\rho}-\mu_{k\rho})^2+\epsilon}.
 \end{aligned}
-\tag{20}
+\qquad\text{(20)}
 ```
 
 本文示例采用以下形式，
@@ -346,7 +346,7 @@ L_\mu&=\sum_{k,\rho}(\mu_{k\rho}-\mu^*_{k\rho})^2,\\[2pt]
 L_\sigma&=\sum_{k,\rho}(\sigma_{k\rho}-\sigma^*_{k\rho})^2,\\[2pt]
 L_{\rm TDA}&=\alpha L_\mu+\beta_\sigma L_\sigma .
 \end{aligned}
-\tag{21}
+\qquad\text{(21)}
 ```
 
 这里 $`\beta_\sigma`$ 是损失函数的权重，和热力学中的 $`1/(k_{\mathrm B}T)`$ 无关。 $\epsilon$ 防止标准差为零时求导出现除零。它不会凭空给完全相同的输入创造变化。
@@ -364,7 +364,7 @@ L_{\rm TDA}&=\alpha L_\mu+\beta_\sigma L_\sigma .
 ```math
 \frac{\partial\mu}{\partial s_i}=\frac1n,\qquad
 \sigma^2=\frac1n\sum_j s_j^2-\mu^2+\epsilon.
-\tag{22}
+\qquad\text{(22)}
 ```
 
 对右边逐项求导，
@@ -373,7 +373,7 @@ L_{\rm TDA}&=\alpha L_\mu+\beta_\sigma L_\sigma .
 2\sigma\frac{\partial\sigma}{\partial s_i}=
 \frac{2s_i}{n}-\frac{2\mu}{n},
 \quad \frac{\partial\sigma}{\partial s_i}=\frac{s_i-\mu}{n\sigma}.
-\tag{23}
+\qquad\text{(23)}
 ```
 
 代入式（21），
@@ -382,7 +382,7 @@ L_{\rm TDA}&=\alpha L_\mu+\beta_\sigma L_\sigma .
 \boxed{\frac{\partial L}{\partial s_i}=
 \frac{2\alpha}{n}(\mu-\mu^*)+
 \frac{2\beta_\sigma}{n}(\sigma-\sigma^*)\frac{s_i-\mu}{\sigma}}.
-\tag{24}
+\qquad\text{(24)}
 ```
 
 第一项对该类的所有构型相同，第二项取决于当前构型在中心哪一侧。代入上一节 E 态的例子，两个导数分别为 $0.10-0.08=0.02$ 和 $0.10+0.08=0.18$。如果暂时把输出本身当变量，做一步梯度下降，右边的点向左移动得更多，均值向零靠近，分布也变窄。[by_hand.py](examples/by_hand.py) 中的 `loss` 函数就是逐行照抄式（21）和（24）。
@@ -393,7 +393,7 @@ L_{\rm TDA}&=\alpha L_\mu+\beta_\sigma L_\sigma .
 \frac{\partial L}{\partial\theta_a}=
 \sum_{i,\rho}\frac{\partial L}{\partial s_{i\rho}}
 \frac{\partial s_{i\rho}}{\partial\theta_a}.
-\tag{25}
+\qquad\text{(25)}
 ```
 
 若某一类只有一个样本， $`s_i=\mu`$，宽度项没有提供有用的梯度。某一类完全缺失时，直接对空张量求均值还会得到 NaN。因而一个 batch 中有 512 个样本也不保证能训练。比如其中 511 个 C、1 个 F、0 个 E。可采用分层抽样，让每个 batch 内各类都有足够多的独立构型。
@@ -411,7 +411,7 @@ v_t&=b_2v_{t-1}+(1-b_2)g_t^2,\\[2pt]
 \hat m_t&=m_t/(1-b_1^t),\quad \hat v_t=v_t/(1-b_2^t),\\[2pt]
 \theta_{t+1}&=\theta_t-\eta\hat m_t/(\sqrt{\hat v_t}+\epsilon_{\rm opt}).
 \end{aligned}
-\tag{26}
+\qquad\text{(26)}
 ```
 
 若第一步 $`g_1=2`$，从零初始化，校正后 $`\hat m_1=2,\hat v_1=4`$，这一步的更新量约为 0.01。这里的平均是优化过程中跨步的平均，和式（20）中分组计算的构型平均没有关系。
@@ -424,7 +424,7 @@ v_t&=b_2v_{t-1}+(1-b_2)g_t^2,\\[2pt]
 \boldsymbol\mu_C^*=(0,0),\quad
 \boldsymbol\mu_L^*=(-2,2),\quad
 \boldsymbol\mu_R^*=(2,2).
-\tag{27}
+\qquad\text{(27)}
 ```
 
 第二维可以用来观察是否已重构，第一维区分方向。这只是一种目标设计。式（21）逐分量控制方差，并未限制两个输出之间的协方差。例如样本全在 $`s_1=s_2`$ 对角线上，两维标准差均正常，却只有一维有效信息。
@@ -439,14 +439,14 @@ v_t&=b_2v_{t-1}+(1-b_2)g_t^2,\\[2pt]
 
 ```math
 \mathbf d_{ai}=\mathbf R_i-\mathbf R_a,\quad r_{ai}=\lVert\mathbf d_{ai}\rVert .
-\tag{28}
+\qquad\text{(28)}
 ```
 
 距离还对整体旋转不敏感。可有时我们确实想区分沿堆垛轴和斜向靠近。此时可以选随晶体一起旋转的单位矢量 $\hat{\mathbf c}$，
 
 ```math
 t=1-\frac{(\mathbf d_{ab}\cdot\hat{\mathbf c})^2}{\lVert\mathbf d_{ab}\rVert^2}.
-\tag{29}
+\qquad\text{(29)}
 ```
 
 平行时 $t=0$，夹角 30° 时 $t=0.25$，垂直时 $t=1$。平方使它失去了正反方向信息。若需要区分正反，保留有符号的投影，并且固定好原子顺序和轴的方向。
@@ -461,7 +461,7 @@ t=1-\frac{(\mathbf d_{ab}\cdot\hat{\mathbf c})^2}{\lVert\mathbf d_{ab}\rVert^2}.
 C_a=\sum_i f(r_{ai}),\quad
 B_{ab}=\sum_i f(r_{ai})f(r_{bi}),\quad
 f(r)=\frac{1}{1+(r/r_0)^6}.
-\tag{30}
+\qquad\text{(30)}
 ```
 
 三个 I 重新排列求和结果不变。若关心具体哪一颗 I 在迁移，可以额外保存原子编号做后处理。简单把距离排序也能消去排列差异，但最近两个 I 交换顺序时，排序后的导数可能突变。对共同桥联还要保持两个 Pb 对应的是同一颗 I 的同一周期像。
@@ -472,7 +472,7 @@ f(r)=\frac{1}{1+(r/r_0)^6}.
 
 ```math
 3+18\times3+9=66.
-\tag{31}
+\qquad\text{(31)}
 ```
 
 去掉一个 I，按同一规则就变成 63。若旧网络固定读取 66 个数，直接送入 63 个数会报错。有时更危险，把缺失的三个数补零，相当于伪造了一颗正好位于 Pb 上的 I，后续还可能出现除零。可针对不同组成训练各自的映射，也可使用带掩码的公共表示或邻居求和。要比较两种模型的 FES 时，投影到定义一致的物理量上，分别检查采样和约束条件。
@@ -522,7 +522,7 @@ Windows PowerShell 激活脚本为 `.venv\Scripts\Activate.ps1`。若计划用 P
 ```math
 D=6.1+0.14\xi_1,\qquad N=1+0.12\xi_2,
 \quad \xi_1,\xi_2\sim\mathcal N(0,1).
-\tag{32}
+\qquad\text{(32)}
 ```
 
 $\mathcal N(0,1)$ 表示均值为零、方差为一的正态分布。若某次抽到 $`\xi_1=-1,\xi_2=0.5`$，该点是 (5.96,1.06)。真实体系中两个变量有相关性，还可能存在物理上不允许的组合。这里生成数据只为了把算法演示清楚。
@@ -600,14 +600,14 @@ python by_hand.py
 ```math
 f(x\pm h)=f(x)\pm hf'(x)+\frac{h^2}{2}f''(x)
 \pm\frac{h^3}{6}f'''(x)+\cdots .
-\tag{33}
+\qquad\text{(33)}
 ```
 
 相减后除以 $2h$，
 
 ```math
 f'(x)=\frac{f(x+h)-f(x-h)}{2h}+O(h^2).
-\tag{34}
+\qquad\text{(34)}
 ```
 
 对 $f(x)=x^2$， $x=3$， $h=0.01$，差分为 $(3.01^2-2.99^2)/0.02=6$。这就是有限差分。它不需要知道网络有多少层，因此可以独立检查反向传播。
@@ -717,14 +717,14 @@ s: PYTORCH_MODEL FILE=trained_on_D_and_Ca.ptc ARG=d,n
 
 ```math
 \frac{\partial V}{\partial s}=0.2(s-1)\simeq-0.19929\ {\rm eV}.
-\tag{35}
+\qquad\text{(35)}
 ```
 
 若只沿 x 方向移动第二个 Pb，另一个距离不变， $`\partial D/\partial x_2=1`$。代入第 6.3 节的导数，
 
 ```math
 F^{\rm bias}_{2x}=-(-0.19929)(-1.0775)\simeq-0.2147\ {\rm eV\,Å^{-1}}.
-\tag{36}
+\qquad\text{(36)}
 ```
 
 可在示例中添加 `h: RESTRAINT ARG=s.node-0 AT=1 KAPPA=0.2` 并打印 `h.bias`。将第二个 Pb 的横坐标分别改成 5.101 和 5.099 Å，用两次偏置能量之差除以 0.002 Å，再取负号。对应的 [force.dat](examples/force.dat) 和 [force.xyz](examples/force.xyz) 已准备好。接着上一节运行
@@ -758,7 +758,7 @@ PRINT ARG=s.node-0,s.node-1,s.node-2,m.bias STRIDE=50 FILE=COLVAR
 ```math
 a_j=e^{-\lambda\lVert\mathbf s-\mathbf c_j\rVert^2},\quad
 p_j=\frac{a_j}{\sum_k a_k},\quad X=\sum_j j\,p_j .
-\tag{37}
+\qquad\text{(37)}
 ```
 
 取中心 (−2,0)、(0,0)、(2,0)，编号为 1、2、3。当 $\mathbf s=(0,0)$ 时左右权重相等， $X=2$。但当 $\mathbf s=(0,100)$ 时同样得到 2。数值运算中还可能所有指数都下溢。可以先从每个平方距离中减去最小平方距离，归一化后结果不变。
@@ -767,7 +767,7 @@ p_j=\frac{a_j}{\sum_k a_k},\quad X=\sum_j j\,p_j .
 
 ```math
 \nabla_{\mathbf s}X=2\lambda\sum_j p_j(j-X)\mathbf c_j.
-\tag{38}
+\qquad\text{(38)}
 ```
 
 $\lambda$ 太大时，除了中心之间的窄边界，几乎总是一个权重为 1，其余为 0，梯度接近零。 $\lambda$ 太小时所有权重接近， $X$ 几乎总在中间。需要同时监测到最近参考点的距离，区分“真的在 E 附近”和“离所有参考点都很远”。
@@ -780,7 +780,7 @@ $\lambda$ 太大时，除了中心之间的窄边界，几乎总是一个权重�
 
 ```math
 f(x)=x,\qquad g(x)=x+a(x+1)x(x-1)
-\tag{39}
+\qquad\text{(39)}
 ```
 
 在这三处完全相同，但 $g'(0)=1-a$。令 $a=2$，两者在中间的导数甚至符号相反。可以再把修正项平方，使其在三个中心处连一阶导数也相同，而中心之间依然存在差别。这说明为什么需要真正的过渡区数据。第 6.6 节的三个网络就是实际的例子，它们在三个盆地里都达到了目标，同一探针点处的偏导却各不相同。
